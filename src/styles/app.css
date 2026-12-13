@@ -81,21 +81,24 @@ p { margin: 0; }
 .pop-aygit { position: relative; display: block; min-width: 0; }
 .pop-aygit-dugme { width: 100%; height: auto; flex-direction: column; align-items: flex-start; gap: 0; padding: var(--sp-1) var(--sp-2); text-align: left; }
 .pop-aygit-et { font-size: var(--fs-xs); color: var(--muted); }
+.pop-aygit-dugme > span { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 100%; }
 .pop-aygit-ad { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); color: var(--text); }
 .pop-aygit-menu {
   position: absolute; left: 0; bottom: calc(100% + var(--sp-1)); z-index: 5; min-width: 100%; width: max-content; max-width: calc(var(--sp-8) * 8);
   max-height: calc(var(--sp-8) * 5); overflow-y: auto; padding: var(--sp-1);
-  background: linear-gradient(var(--ovl-4), var(--ovl-4)), Canvas; background-color: Canvas; border: 1px solid var(--bdr-3); border-radius: var(--r-sm); box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
+  background: linear-gradient(var(--ovl-4), var(--ovl-4)), Canvas; background-color: Canvas; border: 1px solid var(--bdr-3); border-radius: var(--r-sm); box-shadow: var(--elev-1);
 }
-.pop-aygit-menu button {
-  display: block; width: 100%; padding: var(--sp-1) var(--sp-2); border: 0; border-radius: var(--r-xs); background: transparent;
-  color: var(--text); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+.pop-aygit-menu .tarus-ayar-dugme.pop-aygit-oge {
+  display: block; width: 100%; height: auto; padding: var(--sp-1) var(--sp-2); border: 0; border-radius: var(--r-xs); background: transparent;
+  color: var(--text); font: inherit; font-size: var(--fs-sm); font-weight: 400; line-height: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.pop-aygit-menu button:hover, .pop-aygit-menu button.is-aktif { background: var(--ovl-4); }
+.pop-aygit-menu .tarus-ayar-dugme.pop-aygit-oge > span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.pop-aygit-menu .tarus-ayar-dugme.pop-aygit-oge:hover, .pop-aygit-menu .tarus-ayar-dugme.pop-aygit-oge.is-aktif { background: var(--ovl-4); }
 .pop-mix-bas { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 100%; }
 .pop-mix-say { color: var(--muted); font-size: var(--fs-xs); font-weight: 400; }
 .pop-ara { width: 100%; height: var(--sp-6); padding: 0 var(--sp-2); border: 1px solid var(--bdr-2); border-radius: var(--r-sm); background: var(--input-bg); color: var(--text); font: inherit; font-size: var(--fs-sm); }
-.pop-liste { max-height: var(--liste-maks, calc(var(--sp-8) * 7)); overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-1); scrollbar-width: thin; scrollbar-gutter: stable; }
+/* max-height: Popup.tsx ekran yüksekliğine göre öğede ezer. */
+.pop-liste { max-height: calc(var(--sp-8) * 7); overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-1); scrollbar-width: thin; scrollbar-gutter: stable; }
 .pop-uyg { display: grid; grid-template-columns: var(--sp-6) calc(var(--sp-8) * 2.75) 1fr calc(var(--sp-8) * 1.125); align-items: center; gap: var(--sp-2); min-height: var(--sp-6); }
 .pop-uyg-ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); color: var(--text); }
 .pop-uyg .pop-value { min-width: 0; }

@@ -33,18 +33,18 @@ const AygitDugmesi: React.FC<{
   const secili = aygitlar.find((d) => d.isDefault) ?? aygitlar[0];
   return (
     <span ref={kok} className="pop-aygit">
-      <button type="button" className="tarus-ayar-dugme is-ikincil pop-aygit-dugme" aria-haspopup="listbox" aria-expanded={acik}
+      <Dugme className="pop-aygit-dugme" aria-haspopup="listbox" aria-expanded={acik}
         disabled={aygitlar.length === 0} onClick={() => setAcik((a) => !a)}>
         <span className="pop-aygit-et">{etiket}</span>
         <span className="pop-aygit-ad">{secili?.name ?? "—"}</span>
-      </button>
+      </Dugme>
       {acik && (
         <div className="pop-aygit-menu" role="listbox" aria-label={etiket}>
           {aygitlar.map((d) => (
-            <button key={d.id} type="button" role="option" aria-selected={d.id === secili?.id}
-              className={d.id === secili?.id ? "is-aktif" : ""} onClick={() => { setAcik(false); onSec(d.id); }}>
+            <Dugme key={d.id} role="option" aria-selected={d.id === secili?.id}
+              className={`pop-aygit-oge${d.id === secili?.id ? " is-aktif" : ""}`} onClick={() => { setAcik(false); onSec(d.id); }}>
               {d.name}
-            </button>
+            </Dugme>
           ))}
         </div>
       )}
@@ -70,10 +70,15 @@ export const Popup: React.FC<Props> = ({ settings, audio, onAudioChange, yeniSur
   }, []);
 
   // Liste, ekranın kullanılabilir yüksekliğine sığacak kadar yüksek olur (üst/alt sabit kısımlara pay bırakılır).
+  // Liste koşullu çizildiğinden üst sınır ref ile hem ölçümde hem liste bağlanırken uygulanır.
+  const listeMaks = useRef(7 * 32);
+  const liste = useRef<HTMLDivElement | null>(null);
+  const listeBagla = (l: HTMLDivElement | null) => { liste.current = l; if (l) l.style.maxHeight = `${listeMaks.current}px`; };
   useEffect(() => {
     const ayarla = () => {
       const maks = Math.max(96, Math.min(7 * 32, window.screen.availHeight - 460));
-      kabuk.current?.style.setProperty("--liste-maks", `${maks}px`);
+      listeMaks.current = maks;
+      if (liste.current) liste.current.style.maxHeight = `${maks}px`;
     };
     ayarla();
     window.addEventListener("resize", ayarla);
@@ -160,7 +165,7 @@ export const Popup: React.FC<Props> = ({ settings, audio, onAudioChange, yeniSur
                 <input type="search" className="pop-ara" value={ara} placeholder={t(lang, "searchApps")}
                   aria-label={t(lang, "searchApps")} onChange={(e) => setAra(e.target.value)} />
               )}
-              <div className="pop-liste">
+              <div className="pop-liste" ref={listeBagla}>
                 {gorunen.map((s) => (
                   <div key={s.id} className="pop-uyg">
                     <SimgeDugmesi simge={s.muted ? VolumeX : Volume2} etiket={s.name} onClick={() => oturum(s.id, s.volume, !s.muted)} />
