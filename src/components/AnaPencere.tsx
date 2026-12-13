@@ -68,6 +68,7 @@ export const AnaPencere: React.FC<Props> = ({ settings, audio, onAudioChange, on
     <UygulamaKabugu
       surum={__APP_VERSION__}
       kip="tam"
+      baslik={false}
       uygulama={t(lang, "appTitle")}
       simge={logo}
       yan={<YanMenu dil={lang} ogeler={ogeler} aktif={sayfa} onSec={setSayfa} />}
